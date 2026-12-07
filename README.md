@@ -12,6 +12,10 @@ The React workspace stores projects in this browser. It normalizes imported find
 
 [Existing ChatGPT Site for authorized viewers](https://aegislab-security-workspace.meshedlynx128.chatgpt.site)
 
+## Review one of your deployed projects
+
+Create a project in the evidence workspace, then use **Assets & scope → Add an asset** to enter the exact HTTPS origin you're authorized to assess. Scope preview checks your rules locally. Import authorized evidence as a ZAP JSON report through **New assessment → Import a ZAP report**, then review and prioritize the imported findings. The public workspace does not send scan traffic to the URLs you register.
+
 ## Run the web app
 
 Requirements: Node.js 22.12+ and npm.
@@ -82,3 +86,5 @@ Graph edges infer a shared canonical asset origin. They establish context, not a
 - `.github/workflows/ci.yml`: frontend and API validation.
 
 See the release boundary document before extending scanner functionality. This is an evidence-workspace release, not the entire seven-phase research platform and not a production-hardened scanning service.
+
+The hosted demo links to optional accounts. See the [portfolio account setup](https://github.com/alanjoyes7/alanjoyes7#optional-portfolio-accounts) to activate email/password authentication with Firebase Spark. The public demo remains available and does not share or sync its sample data with the account page.

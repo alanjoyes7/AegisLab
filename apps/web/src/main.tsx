@@ -626,6 +626,9 @@ export function App() {
               <span className="green-dot" />
               Local storage
             </span>
+            <a className="button" href="/account/">
+              Account
+            </a>
             <span className="separator" />
             <button
               className="icon-button"
