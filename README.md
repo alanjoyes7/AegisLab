@@ -2,11 +2,13 @@
 
 A local-first security evidence and remediation workspace for authorized environments.
 
-## Delivered release
+## Try the evidence workflow
 
-The hosted app is an operational **browser-local evidence workspace**. It supports project and asset management, explicit local scope preview, real OWASP ZAP JSON imports, redaction, deduplication, explainable priority, relationship exploration, remediation tracking, audit history, and JSON/CSV/print reports. It starts with a clearly labeled synthetic demo. Create a new project to import real evidence.
+Open **Juice Shop Lab** to review a synthetic finding. Inspect its priority factors, assign an owner, record a remediation decision, and export the findings for review. To work with your own evidence, create a project and import an OWASP ZAP JSON report.
 
-**Live scanning and automatic fix verification are disabled.** There is no hidden scanner or simulated live progress. The included local API is a foundation with project CRUD, migrations, and dependency health; its records are separate from the browser workspace.
+The React workspace stores projects in this browser. It normalizes imported findings, redacts common sensitive patterns, deduplicates by evidence key, and records an audit trail. A separate local FastAPI service demonstrates project CRUD and dependency health. Scanning and automatic fix verification are disabled.
+
+[Existing ChatGPT Site for authorized viewers](https://aegislab-security-workspace.meshedlynx128.chatgpt.site)
 
 ## Run the web app
 
