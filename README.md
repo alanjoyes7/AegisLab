@@ -2,6 +2,8 @@
 
 A local-first security evidence and remediation workspace for authorized environments.
 
+[Open the public evidence demo](https://alanjoyes-aegislab.onrender.com/)
+
 ## Try the evidence workflow
 
 Open **Juice Shop Lab** to review a synthetic finding. Inspect its priority factors, assign an owner, record a remediation decision, and export the findings for review. To work with your own evidence, create a project and import an OWASP ZAP JSON report.
