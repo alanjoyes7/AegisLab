@@ -14,7 +14,7 @@ The React workspace stores projects in this browser. It normalizes imported find
 
 ## Review one of your deployed projects
 
-Create a project in the evidence workspace, then use **Assets & scope → Add an asset** to enter the exact HTTPS origin you're authorized to assess. Scope preview checks your rules locally. Import authorized evidence as a ZAP JSON report through **New assessment → Import a ZAP report**, then review and prioritize the imported findings. The public workspace does not send scan traffic to the URLs you register.
+Create a project in the evidence workspace, then use **Assets & scope → Add an asset** to enter the exact HTTPS origin you're authorized to assess. Leave the local-lab approval box unchecked for a public site. Public origins are evidence-only and scope preview blocks them. Import authorized evidence as a ZAP JSON report through **New assessment → Import a ZAP report**, then review and prioritize the imported findings. The public workspace does not send scan traffic to the URLs you register.
 
 ## Run the web app
 
