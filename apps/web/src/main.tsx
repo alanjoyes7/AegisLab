@@ -321,7 +321,11 @@ export function App() {
   function exportReport(format: string) {
     if (format === "json")
       download("aegislab-report.json", JSON.stringify(report(), null, 2));
-    else if (format === "csv") {
+    else if (format === "csv" || format === "remediation") {
+      const isQueue = format === "remediation";
+      const rows = isQueue
+        ? findings.filter(isOpen).sort((a, b) => priority(b) - priority(a))
+        : findings;
       const keys = [
         "title",
         "severity",
@@ -331,18 +335,18 @@ export function App() {
         "source",
         "synthetic",
         "owner",
-      ];
+      ] as const;
       const cell = (v: unknown) => {
         let text = String(v ?? "");
-        if (/^[=+@\-\t\r]/.test(text)) text = "'" + text;
+        if (/^\s*[=+@-]|^[\t\r\n]/.test(text)) text = "'" + text;
         return '"' + text.replaceAll('"', '""') + '"';
       };
       download(
-        "aegislab-findings.csv",
+        isQueue ? "aegislab-remediation-queue.csv" : "aegislab-findings.csv",
         [
-          keys.join(","),
-          ...findings.map((f) =>
-            keys.map((k) => cell(f[k as keyof Finding])).join(","),
+          [...keys, "contextual_priority"].join(","),
+          ...rows.map((f) =>
+            [...keys.map((key) => cell(f[key])), priority(f)].join(","),
           ),
         ].join("\r\n"),
         "text/csv",
@@ -1440,6 +1444,12 @@ export function App() {
                     icon: Layers,
                   },
                   {
+                    name: "Prioritized remediation queue",
+                    desc: "Open findings sorted by contextual priority, with owner and status.",
+                    format: "remediation",
+                    icon: Wrench,
+                  },
+                  {
                     name: "Printable summary",
                     desc: "A clean assessment summary. Save as PDF using your browser.",
                     format: "print",
@@ -1462,7 +1472,9 @@ export function App() {
                       <Download size={15} />
                       {r.format === "print"
                         ? "Print / Save PDF"
-                        : "Export " + r.format.toUpperCase()}
+                        : r.format === "remediation"
+                          ? "Export queue CSV"
+                          : "Export " + r.format.toUpperCase()}
                     </button>
                   </section>
                 ))}

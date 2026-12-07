@@ -6,7 +6,7 @@ A local-first security evidence and remediation workspace for authorized environ
 
 ## Try the evidence workflow
 
-Open **Juice Shop Lab** to review a synthetic finding. Inspect its priority factors, assign an owner, record a remediation decision, and export the findings for review. To work with your own evidence, create a project and import an OWASP ZAP JSON report.
+Open **Juice Shop Lab** to review a synthetic finding. Inspect its priority factors, assign an owner, record a remediation decision, and export the findings or a prioritized open-remediation queue for review. To work with your own evidence, create a project and import an OWASP ZAP JSON report.
 
 The React workspace stores projects in this browser. It normalizes imported findings, redacts common sensitive patterns, deduplicates by evidence key, and records an audit trail. A separate local FastAPI service demonstrates project CRUD and dependency health. Scanning and automatic fix verification are disabled.
 
