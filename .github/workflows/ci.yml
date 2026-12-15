@@ -37,6 +37,7 @@ jobs:
     env:
       DATABASE_URL: postgresql+psycopg://aegislab:aegislab_local@localhost:5432/aegislab
       REDIS_URL: redis://localhost:6379/0
+      API_TOKEN: ci-only-token-with-at-least-24-characters
     defaults:
       run:
         working-directory: apps/api
@@ -50,4 +51,5 @@ jobs:
       - run: mypy app --ignore-missing-imports
       - run: alembic upgrade head
       - run: python -m pytest -q
+      - run: python ../../scripts/offline_workflow.py
       - run: python ../../scripts/check_api_integration.py

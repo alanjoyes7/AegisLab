@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://aegislab:aegislab_local@localhost:5432/aegislab"
     redis_url: str = "redis://localhost:6379/0"
     local_lab_only: bool = True
+    api_token: str = ""
+    redis_required: bool = True
 
 
 settings = Settings()

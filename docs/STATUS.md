@@ -1,3 +1,13 @@
+# Current software milestone
+
+The new local API provides token-protected persistent assets, ZAP evidence imports, immutable redacted snapshots, findings and contextual priority, remediation, audit history, assessment comparisons, JSON exports, and SQLite setup without dedicated hardware. See [SOFTWARE_FIRST.md](SOFTWARE_FIRST.md) for exact commands and remaining boundaries.
+
+Current checks: 43 backend tests, 58 existing frontend/domain tests, Ruff, mypy (8 source files), TypeScript/Vite build, Prettier, SQLite Alembic upgrade/schema-drift check, and the isolated offline acceptance workflow passed locally. Local Python is 3.12; GitHub CI targets 3.13 and also exercises PostgreSQL/Redis. The workflow correctly keeps absent alerts inconclusive and never claims a verified fix.
+
+This is an additional backend/software setup milestone, not completion of the entire research/scanner platform. The hosted frontend still uses browser storage. Live scanning and automated verified closure remain disabled. The historical release record below is retained for provenance; its earlier backend feature list describes that initial release.
+
+---
+
 # Release status — 2026-11-24
 
 ## Completed

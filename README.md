@@ -40,12 +40,12 @@ The production static build is `dist/`. The tracked `.openai/hosting.json` assoc
 Requirements: Docker Engine with Compose v2. Ports 5432, 6379, and 8090 must be available locally.
 
 ```sh
-cp .env.example .env
+python scripts/setup_local.py --mode docker
 docker compose up -d --build
 curl http://127.0.0.1:8090/health
 ```
 
-The API container applies Alembic migrations before starting. Expected health response: `status: healthy`, PostgreSQL and Redis `healthy`, scanner `disabled`. OpenAPI: <http://127.0.0.1:8090/docs>. Start Vite separately and use **Settings → Check local API** to inspect real dependency health through `/api/v1/health`.
+For an existing `.env`, preserve it and configure a random `API_TOKEN` of at least 24 characters. Data routes require it in `X-AegisLab-Token`; otherwise they fail closed. The API container applies Alembic migrations before starting. Expected health response: `status: healthy`, PostgreSQL and Redis `healthy`, scanner `disabled`. OpenAPI: <http://127.0.0.1:8090/docs>. Start Vite separately and use **Settings → Check local API** to inspect real dependency health through `/api/v1/health`.
 
 ```sh
 docker compose exec api python -m pytest -q
@@ -54,7 +54,7 @@ docker compose exec api mypy app --ignore-missing-imports --cache-dir=/tmp/aegis
 docker compose down
 ```
 
-`docker compose down` preserves database volumes. Do not expose this unauthenticated development API, Redis, or PostgreSQL publicly. The example database password is only for an isolated local development environment.
+`docker compose down` preserves database volumes. Do not expose this single-operator development API, Redis, or PostgreSQL publicly. The example database password is only for an isolated local development environment.
 
 ## Workflow
 

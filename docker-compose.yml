@@ -33,6 +33,7 @@ services:
       DATABASE_URL: postgresql+psycopg://aegislab:${POSTGRES_PASSWORD:-aegislab_local}@postgres:5432/aegislab
       REDIS_URL: redis://redis:6379/0
       LOCAL_LAB_ONLY: "true"
+      API_TOKEN: ${API_TOKEN:-}
     ports: ["127.0.0.1:8090:8090"]
     depends_on:
       postgres: {condition: service_healthy}

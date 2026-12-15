@@ -1,5 +1,6 @@
 from alembic import context
 from app.core import Base, engine
+from app import assessment_models  # noqa: F401
 from app import models  # noqa: F401
 
 if context.is_offline_mode():

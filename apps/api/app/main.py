@@ -10,8 +10,10 @@ from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 from .core import get_db, settings
 from .models import Project
+from .auth import require_api_token
+from .assessments import router as assessment_router, audit
 
-app = FastAPI(title="AegisLab Local API", version="0.1.0", description="Local-only API foundation. Hosted evidence workspaces use browser storage. Live scanning is disabled.")
+app = FastAPI(dependencies=[Depends(require_api_token)], title="AegisLab Local API", version="0.1.0", description="Token-protected local evidence API. Hosted workspaces still use browser storage. Live scanning is disabled.")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]", "api", "testserver"])
 DB = Annotated[Session, Depends(get_db)]
 
@@ -48,13 +50,16 @@ def health(db: DB):
         checks["database"] = "healthy"
     except Exception:
         db.rollback()
-    try:
-        with redis.Redis.from_url(settings.redis_url, socket_connect_timeout=1, socket_timeout=1) as client:
-            client.ping()
-            checks["redis"] = "healthy"
-    except redis.RedisError:
-        pass
-    healthy = all(value == "healthy" for value in checks.values())
+    if settings.redis_required:
+        try:
+            with redis.Redis.from_url(settings.redis_url, socket_connect_timeout=1, socket_timeout=1) as client:
+                client.ping()
+                checks["redis"] = "healthy"
+        except redis.RedisError:
+            pass
+    else:
+        checks["redis"] = "not_required"
+    healthy = all(value in ("healthy", "not_required") for value in checks.values())
     return JSONResponse({"status": "healthy" if healthy else "degraded", "version": "0.1.0", "services": checks, "scanner": "disabled", "mode": "local_lab_only"}, status_code=200 if healthy else 503)
 
 
@@ -67,6 +72,8 @@ def projects(db: DB):
 def create_project(body: ProjectCreate, db: DB):
     project = Project(**body.model_dump())
     db.add(project)
+    db.flush()
+    audit(db, project.id, "project_created", project.name)
     db.commit()
     db.refresh(project)
     return project
@@ -85,6 +92,7 @@ def update_project(project_id: UUID, body: ProjectCreate, db: DB):
     project = get_project(project_id, db)
     for key, value in body.model_dump().items():
         setattr(project, key, value)
+    audit(db, project.id, "project_updated", project.name)
     db.commit()
     db.refresh(project)
     return project
@@ -93,3 +101,6 @@ def update_project(project_id: UUID, body: ProjectCreate, db: DB):
 @app.post("/api/v1/projects/{project_id}/scans")
 def disabled_scan(project_id: UUID):
     raise HTTPException(409, "Live scanner execution is disabled in this release. Import a ZAP report in the evidence workspace. No target request was sent.")
+
+
+app.include_router(assessment_router)

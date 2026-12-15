@@ -11,3 +11,11 @@ api-down:
 	docker compose down
 api-test:
 	docker compose exec api python -m pytest -q
+
+.PHONY: offline-check setup-sqlite local-api
+offline-check:
+	python scripts/offline_workflow.py
+setup-sqlite:
+	python scripts/setup_local.py --mode sqlite
+local-api:
+	python scripts/local_api.py
